@@ -10,65 +10,57 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  let value = prompt("Enter your choice");
-  while (!["rock", "paper", "scissors"].includes(value.toLowerCase())) {
-    value = prompt("Invalid choice, please try again!");
-  }
-  return value.toLowerCase();
-}
 
 let HumanScore = 0;
 let ComputerScore = 0;
+let result = document.getElementById("result");
+let finalResult = document.getElementById("finalResult");
 
 function playRound(HC, CC) {
-  console.log("Your choice:", HC);
-  console.log("Computer choice:", CC);
   if (HC == CC) {
-    console.log("Tie");
+    result.textContent = "Tie";
   } else if (HC == "rock") {
     if (CC == "paper") {
-      console.log("You lose! paper beat rock");
+      result.textContent = "You lose! paper beat rock";
       ComputerScore += 1;
     } else {
-      console.log("You win! rock beat scissors");
+      result.textContent = "You win! rock beat scissors";
       HumanScore += 1;
     }
   } else if (HC == "paper") {
     if (CC == "rock") {
-      console.log("You win! paper beat rock");
+      result.textContent = "You win! paper beat rock";
       HumanScore += 1;
     } else {
-      console.log("You lose! scissors beat paper");
+      result.textContent = "You lose! scissors beat paper";
       ComputerScore += 1;
     }
   } else if (HC == "scissors") {
     if (CC == "paper") {
-      console.log("You win! scissors beat paper");
+      result.textContent = "You win! scissors beat paper";
       HumanScore += 1;
     } else {
-      console.log("You lose! rock beat scissors");
+      result.textContent = "You lose! rock beat scissors";
       ComputerScore += 1;
+    }
+
+    if (HumanScore == 5 || ComputerScore == 5) {
+
+      if (HumanScore > ComputerScore) {
+        finalResult.textContent = "You are the Winner!";
+      } else {
+        finalResult.textContent = "Computer is the winner!";
+      }
     }
   }
 
-  console.log("Results: ");
-  console.log("Your score is: ", HumanScore);
-  console.log("Computer score is: ", ComputerScore);
 }
 
-let HumanChoice;
-let ComputerChoice;
+let rock = document.getElementById("rock");
+let paper = document.getElementById("paper");
+let scissors = document.getElementById("scissors");
 
-function playGame(){
-    for (let index = 0; index < 5; index++) {
-        HumanChoice = getHumanChoice();
-        ComputerChoice = getComputerChoice();
-        playRound(HumanChoice,ComputerChoice);
-        if (HumanScore>ComputerScore){console.log("You are the Winner!")}
-        else if (HumanScore<ComputerScore){console.log("Computer is the winner!")}
-        else {console.log("Tie")}
-    }
-}
+rock.addEventListener("click", () => playRound("rock", getComputerChoice()));
+paper.addEventListener("click", () => playRound("paper", getComputerChoice()));
+scissors.addEventListener("click", () => playRound("scissors", getComputerChoice()));
 
-playGame();
